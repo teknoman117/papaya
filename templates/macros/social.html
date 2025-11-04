@@ -76,7 +76,9 @@
 
   {% if social_config.other %}
   {% for social in social_config.other %}
-  <a href={{ social.url }} aria-label="Open {{ social.name }}" target="_blank">
+  <a href={{ social.url }}
+     aria-label="Open {{ social.name }}"
+     {% if social.newtab is undefined or social.newtab %}target="_blank"{% endif %}>
     <span class="icon is-large">
       <i class="{{ social.font_awesome }} fa-lg" aria-hidden="true" title={{ social.name }}></i>
     </span>
